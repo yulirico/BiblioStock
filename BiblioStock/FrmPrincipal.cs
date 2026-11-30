@@ -21,7 +21,6 @@ namespace BiblioStock.Formularios
 
             bibliotecarioActual = SesionBibliotecario.Instancia.BibliotecarioActual;
 
-            // Eventos de los botones
             btnCerrarSesion.Click += btnCerrarSesion_Click;
             btnInicio.Click += btnInicio_Click;
             btnLibros.Click += btnLibros_Click;
@@ -40,7 +39,6 @@ namespace BiblioStock.Formularios
             MostrarInicio();
         }
 
-        // Limpiar el contenido del panel
         private void LimpiarContenido()
         {
             foreach (Control control in pnlContenido.Controls)
@@ -55,7 +53,6 @@ namespace BiblioStock.Formularios
             pnlContenido.Controls.Clear();
         }
 
-        // Abrir un formulario dentro del panel principal
         private void AbrirFormulario(Form formulario)
         {
             LimpiarContenido();
@@ -71,7 +68,6 @@ namespace BiblioStock.Formularios
             formulario.Show();
         }
 
-        // Mostrar pantalla de inicio
 
         private void MostrarInicio()
         {
@@ -89,7 +85,6 @@ namespace BiblioStock.Formularios
             int totalUsuarios = usuarios.ObtenerUsuarios().Count;
             int totalPrestamos = reportes.ObtenerTotalPrestamos();
 
-            // Titulo
             Label titulo = new Label();
             titulo.Text = "¡Bienvenido a BiblioStock!";
             titulo.Font = new Font("Segoe UI", 23, FontStyle.Bold);
@@ -97,7 +92,6 @@ namespace BiblioStock.Formularios
             titulo.Dock = DockStyle.Top;
             titulo.Height = 55;
 
-            // Subtitulo
             Label subtitulo = new Label();
             subtitulo.Text = "Resumen general del sistema de gestion bibliotecaria";
             subtitulo.Font = new Font("Segoe UI", 11);
@@ -105,7 +99,6 @@ namespace BiblioStock.Formularios
             subtitulo.Dock = DockStyle.Top;
             subtitulo.Height = 40;
 
-            // Panel de tarjetas
             FlowLayoutPanel tarjetas = new FlowLayoutPanel();
             tarjetas.Dock = DockStyle.Top;
             tarjetas.Height = 160;
@@ -125,7 +118,6 @@ namespace BiblioStock.Formularios
             tarjetas.Controls.Add(CrearTarjeta(
                 "Prestamos registrados", totalPrestamos, Color.FromArgb(217, 119, 6)));
 
-            // Panel informativo
             Panel panelInfo = new Panel();
             panelInfo.Dock = DockStyle.Top;
             panelInfo.Height = 150;
@@ -151,7 +143,6 @@ namespace BiblioStock.Formularios
             panelInfo.Controls.Add(textoInfo);
             panelInfo.Controls.Add(tituloInfo);
 
-            // Agregar elementos al panel principal
             pnlContenido.Controls.Add(panelInfo);
             pnlContenido.Controls.Add(tarjetas);
             pnlContenido.Controls.Add(subtitulo);
