@@ -13,21 +13,12 @@
         private System.Windows.Forms.Button btnPrestamos;
         private System.Windows.Forms.Button btnInventario;
         private System.Windows.Forms.Button btnReportes;
+        private System.Windows.Forms.Button btnBibliotecarios;
         private System.Windows.Forms.Button btnCerrarSesion;
         private System.Windows.Forms.Panel pnlEncabezado;
         private System.Windows.Forms.Label lblNombreBibliotecario;
         private System.Windows.Forms.Panel pnlContenido;
         private System.Windows.Forms.Label lblBienvenida;
-
-        protected override void Dispose(bool disposing)
-        {
-            if (disposing && (components != null))
-            {
-                components.Dispose();
-            }
-
-            base.Dispose(disposing);
-        }
 
         private void InitializeComponent()
         {
@@ -38,6 +29,7 @@
             btnEquipos = new Button();
             btnUsuarios = new Button();
             btnPrestamos = new Button();
+            btnBibliotecarios = new Button();
             btnInventario = new Button();
             btnReportes = new Button();
             btnCerrarSesion = new Button();
@@ -57,6 +49,7 @@
             pnlMenu.Controls.Add(btnReportes);
             pnlMenu.Controls.Add(btnInventario);
             pnlMenu.Controls.Add(btnPrestamos);
+            pnlMenu.Controls.Add(btnBibliotecarios);
             pnlMenu.Controls.Add(btnUsuarios);
             pnlMenu.Controls.Add(btnEquipos);
             pnlMenu.Controls.Add(btnLibros);
@@ -155,6 +148,24 @@
             btnUsuarios.Text = "Usuarios";
             btnUsuarios.TextAlign = ContentAlignment.MiddleLeft;
             btnUsuarios.UseVisualStyleBackColor = false;
+            //
+            // FrmBibliotecarios
+            //
+            btnBibliotecarios.BackColor = Color.FromArgb(24, 42, 72);
+            btnBibliotecarios.Cursor = Cursors.Hand;
+            btnBibliotecarios.Dock = DockStyle.Top;
+            btnBibliotecarios.FlatAppearance.BorderSize = 0;
+            btnBibliotecarios.FlatAppearance.MouseOverBackColor = Color.FromArgb(40, 64, 104);
+            btnBibliotecarios.FlatStyle = FlatStyle.Flat;
+            btnBibliotecarios.Font = new Font("Segoe UI", 10.5F);
+            btnBibliotecarios.ForeColor = Color.White;
+            btnBibliotecarios.Name = "btnBibliotecarios";
+            btnBibliotecarios.Padding = new Padding(28, 0, 0, 0);
+            btnBibliotecarios.Size = new Size(230, 52);
+            btnBibliotecarios.TabIndex = 5;
+            btnBibliotecarios.Text = "Bibliotecarios";
+            btnBibliotecarios.TextAlign = ContentAlignment.MiddleLeft;
+            btnBibliotecarios.UseVisualStyleBackColor = false;
             // 
             // btnPrestamos
             // 
@@ -294,6 +305,7 @@
             pnlEncabezado.ResumeLayout(false);
             pnlContenido.ResumeLayout(false);
             ResumeLayout(false);
+
         }
     }
 }

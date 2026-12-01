@@ -94,11 +94,17 @@ namespace BiblioStock.Servicios
 
         public string EliminarBibliotecario(string identificacion)
         {
+            if (string.IsNullOrWhiteSpace(identificacion))
+            {
+                return "Ingrese la identificacion del bibliotecario.";
+            }
+
             List<Prestamo> listaPrestamos = prestamos.ObtenerTodos();
 
             foreach (Prestamo elemento in listaPrestamos)
             {
-                if (elemento.Bibliotecario.Identificacion == identificacion)
+                if (elemento.Bibliotecario != null &&
+                    elemento.Bibliotecario.Identificacion == identificacion)
                 {
                     return "No se puede eliminar porque tiene prestamos asociados.";
                 }

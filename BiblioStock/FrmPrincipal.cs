@@ -29,6 +29,7 @@ namespace BiblioStock.Formularios
             btnPrestamos.Click += btnPrestamos_Click;
             btnInventario.Click += btnInventario_Click;
             btnReportes.Click += btnReportes_Click;
+            btnBibliotecarios.Click += btnBibliotecarios_Click;
 
             if (bibliotecarioActual != null)
             {
@@ -232,6 +233,11 @@ namespace BiblioStock.Formularios
 
                 this.Close();
             }
+        }
+
+        private void btnBibliotecarios_Click(object sender, EventArgs e)
+        {
+            AbrirFormulario(new FrmBibliotecarios());
         }
     }
 }
